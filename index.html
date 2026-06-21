@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6c63ff" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- SEO Meta -->
+  <title>KIZIY Analysis Suite — Platform Analisis Bisnis Komprehensif</title>
+  <meta name="description" content="Suite analisis bisnis offline-first dengan tools Pareto, ABC, Fishbone, Eisenhower Matrix, dan Kano Model. Didukung Google Apps Script & Sheets." />
+  <meta name="keywords" content="pareto analysis, ABC analysis, fishbone diagram, eisenhower matrix, kano model, analisis bisnis, business intelligence" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KIZIY Analysis Suite" />
+  <meta property="og:description" content="Platform analisis bisnis komprehensif dengan kemampuan offline-first" />
+  <meta property="og:type" content="website" />
+
+  <!-- PWA / Apple -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KIZIY" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/tools.css" />
+
+  <!-- Preconnect for Google Fonts (loaded in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                          APP SHELL                                          -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ─── Header ──────────────────────────────────────────────────────────── -->
+  <header class="app-header" role="banner">
+    <div class="header-brand">
+      <div class="header-logo" aria-hidden="true">K</div>
+      <span class="header-title">KIZIY Suite</span>
+    </div>
+
+    <div class="header-right">
+      <!-- Connectivity Indicator -->
+      <span id="connectivity-indicator"
+            class="connectivity"
+            aria-live="polite"
+            aria-label="Status koneksi internet">
+        ● Memeriksa...
+      </span>
+
+      <!-- Sync Status Badge — klik untuk buka sync monitor -->
+      <a href="#/sync-monitor"
+         id="sync-badge"
+         class="sync-badge synced"
+         aria-label="Status sinkronisasi data"
+         title="Klik untuk melihat status sinkronisasi">
+        ✓ Tersinkron
+      </a>
+
+      <!-- Settings Link -->
+      <a href="#/settings" class="btn btn-ghost btn-sm" aria-label="Buka pengaturan">
+        ⚙ Pengaturan
+      </a>
+    </div>
+  </header>
+
+  <!-- ─── Sidebar Navigation ───────────────────────────────────────────────── -->
+  <nav class="app-sidebar" role="navigation" aria-label="Navigasi utama">
+
+    <!-- Dashboard -->
+    <div class="sidebar-section">
+      <a href="#/" class="nav-item" id="nav-dashboard">
+        <span class="nav-item-icon">🏠</span>
+        <span>Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Tools Section -->
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">Tools Analisis</p>
+      <a href="#/tools/pareto" class="nav-item" id="nav-pareto">
+        <span class="nav-item-icon">📊</span>
+        <span>Pareto Analysis</span>
+      </a>
+      <a href="#/tools/abc" class="nav-item" id="nav-abc">
+        <span class="nav-item-icon">🅰</span>
+        <span>ABC Analysis</span>
+      </a>
+      <a href="#/tools/fishbone" class="nav-item" id="nav-fishbone">
+        <span class="nav-item-icon">🐟</span>
+        <span>Fishbone Diagram</span>
+      </a>
+      <a href="#/tools/eisenhower" class="nav-item" id="nav-eisenhower">
+        <span class="nav-item-icon">⏩</span>
+        <span>Eisenhower Matrix</span>
+      </a>
+      <a href="#/tools/kano" class="nav-item" id="nav-kano">
+        <span class="nav-item-icon">⭐</span>
+        <span>Kano Model</span>
+      </a>
+    </div>
+
+    <!-- Data Section -->
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">Data & Laporan</p>
+      <a href="#/reports" class="nav-item" id="nav-reports">
+        <span class="nav-item-icon">📄</span>
+        <span>Laporan PDF</span>
+      </a>
+      <a href="#/sync-monitor" class="nav-item" id="nav-sync">
+        <span class="nav-item-icon">🔄</span>
+        <span>Monitor Sync</span>
+      </a>
+    </div>
+
+    <!-- Settings -->
+    <div class="sidebar-section">
+      <p class="sidebar-section-label">Sistem</p>
+      <a href="#/settings" class="nav-item" id="nav-settings">
+        <span class="nav-item-icon">⚙</span>
+        <span>Pengaturan</span>
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- ─── Main Content Area ────────────────────────────────────────────────── -->
+  <main class="app-main" role="main" id="app-main">
+    <!--
+      Konten halaman di-render secara dinamis oleh Router (router.js)
+      ke dalam elemen #app-root ini.
+    -->
+    <div id="app-root" aria-live="polite" aria-atomic="false">
+      <!-- Initial loading state -->
+      <div class="view-loading" role="status" aria-label="Memuat aplikasi">
+        <div class="loader-content" style="text-align:center">
+          <div class="loader-spinner"></div>
+          <p class="loader-text" style="margin-top:1rem">Memuat KIZIY Suite...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div><!-- /#app -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                     SERVICE WORKER REGISTRATION                             -->
+<!--                     (Juga dihandle oleh app.js)                             -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+<script>
+  /**
+   * Highlight nav item aktif berdasarkan hash URL.
+   * Script inline kecil ini berjalan segera agar tidak ada flash.
+   */
+  (function () {
+    function setActiveNav() {
+      const hash = window.location.hash.replace('#', '') || '/';
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+      const routeToNav = {
+        '/': 'nav-dashboard',
+        '/dashboard': 'nav-dashboard',
+        '/tools/pareto': 'nav-pareto',
+        '/tools/abc': 'nav-abc',
+        '/tools/fishbone': 'nav-fishbone',
+        '/tools/eisenhower': 'nav-eisenhower',
+        '/tools/kano': 'nav-kano',
+        '/reports': 'nav-reports',
+        '/sync-monitor': 'nav-sync',
+        '/settings': 'nav-settings',
+      };
+
+      const navId = routeToNav[hash];
+      if (navId) document.getElementById(navId)?.classList.add('active');
+    }
+
+    window.addEventListener('hashchange', setActiveNav);
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+  })();
+</script>
+
+<!-- ─── App Module Entry Point ────────────────────────────────────────────────
+  Dimuat sebagai ES Module. Browser akan menghandle dependency graph
+  secara otomatis (import/export statements di tiap file JS).
+-->
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>

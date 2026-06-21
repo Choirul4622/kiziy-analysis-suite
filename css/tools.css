@@ -1,0 +1,12 @@
+/* KIZIY Analysis Suite — Tools CSS (tools.css) */
+
+/* Placeholder untuk custom styles per tool yang tidak masuk components.css */
+
+/* ─── Pareto Bar Colors ───────────────────────────────────────────────────────── */
+.result-row.vital-few { background: rgba(239, 68, 68, 0.03); }
+.result-row.trivial-many { background: transparent; }
+
+/* ─── ABC Category Colors ────────────────────────────────────────────────────── */
+.badge-abc-a { font-size: 13px; font-weight: 700; }
+.badge-abc-b { font-size: 13px; font-weight: 700; }
+.badge-abc-c { font-size: 13px; font-weight: 700; }
